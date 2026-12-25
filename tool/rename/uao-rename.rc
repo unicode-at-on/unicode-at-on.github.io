@@ -1,0 +1,18 @@
+#pragma code_page(65001)
+#include <windows.h>
+UAONLS RCDATA "../c_uao.nls"
+STOCKNLS RCDATA "../c_950.nls"
+1 RT_MANIFEST "uao-rename.manifest"
+1 VERSIONINFO
+FILEVERSION 3,0,0,0
+PRODUCTVERSION 3,0,0,0
+BEGIN
+  BLOCK "StringFileInfo" BEGIN BLOCK "040404B0" BEGIN
+    VALUE "FileDescription", "UAO 檔名修改程式"
+    VALUE "FileVersion", "3.0"
+    VALUE "ProductName", "Unicode 補完計畫"
+    VALUE "ProductVersion", "3.0"
+    VALUE "OriginalFilename", "UAO-Rename.exe"
+  END END
+  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x404, 1200 END
+END
