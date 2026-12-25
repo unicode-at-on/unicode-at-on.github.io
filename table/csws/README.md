@@ -4,7 +4,7 @@
 
 檔案是 UTF-8 編碼，可用 Excel 開啟。
 
-`CSWSMIN.TTE` 是中國海字集的明體造字檔（1999 年），上述每個碼都有字形。字形放在 Unicode 造字區，也就是 Windows 造字的位置（例如 FB41 的「冚」在 U+E09E），不是 CSV 裡的 Unicode。
+`CSWSMIN.TTE` 是中國海字集的明體造字檔（1996-11-09 的版本，比 1997 年版多了一些帶點的標題數字），上述每個碼都有字形。字形放在 Unicode 造字區，也就是 Windows 造字的位置（例如 FB41 的「冚」在 U+E09E），不是 CSV 裡的 Unicode。
 
 | 欄位 | 內容 |
 |---|---|
@@ -24,6 +24,6 @@
 
 Big5 碼、Unicode 對應與文字描述整理自「中文編碼網頁」（code.web.idv.hk，網域已失效）的[漢字部分](https://web.archive.org/web/20211112181821/http://code.web.idv.hk/charset/csws1.php?i=1)與[符號部分](https://web.archive.org/web/20211112182129/http://code.web.idv.hk/charset/csws2.php?i=1)，UAO 的部分由 2.50 版字碼表產生。
 
-字型由中國海公司製作。據 Witch Five 說明，該公司當年已宣告放棄權利（public domain）。找到原始宣告的人，歡迎到 Issues 提供。
+字型由中國海公司製作。據 Witch Five 說明，該公司後來已宣告放棄權利（public domain）。找到原始宣告的人，歡迎到 Issues 提供。
 
 本資料夾不在 CC0 授權範圍內。
