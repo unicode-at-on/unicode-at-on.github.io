@@ -1,0 +1,118 @@
+﻿<html>
+<head>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+   <title>Unicode補完計畫 - 字碼的取捨</title>
+   <style type="text/css">
+      BODY {font-size: 15px}
+      TD {font-size: 16px; line-height: 1.6; vertical-align: top }
+      BIG {font-size: 22px; font-family: 'DFKai-SB'; color: #dFfEf9 }
+      SMALL {font-size: 13px; color: #6f6f6f }
+      TABLE.code {border-collapse: collapse; margin: 8px 0 }
+      TABLE.code TD, TABLE.code TH {border: 1px solid #9ab; padding: 2px 12px; font-size: 15px; text-align: left }
+      TABLE.code TH {background: #dfe9fb }
+      BLOCKQUOTE {margin: 8px 0 8px 12px; padding: 2px 12px; border-left: 3px solid #9ab }
+      OL, UL {margin-top: 6px; margin-bottom: 6px }
+      LI {margin-bottom: 6px }
+      A:link    { color: rgb(7,62,155) ; text-decoration: none ; cursor:hand }
+      A:visited { color: rgb(7,62,155) ; text-decoration: none }
+      A:active  { color: rgb(255,100,100) ; text-decoration: underline }
+      A:hover   { color: rgb(255,100,255) ; text-decoration: underline }
+   </style>
+</head>
+<body bgcolor=#FFFFFF>
+<center>
+<br>
+<table width=95% border=0 cellpadding=2 cellspacing=0>
+<tr><td colspan=2 bgcolor=#6496ed><big>Big5 為什麼要補字？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>Big5 有 13051 個漢字，用起來卻常常缺字。中國海字集與輕鬆輸入法的作者高衡緒認為，問題不在數量：
+<blockquote>這並不表示五千多或一萬三千多的數量不夠，而是字集蒐集、統計、設計不良的因素！<br><small>《輕鬆輸入法》附錄 A-4</small></blockquote>
+他在中國海字集的代序裡，列出 24 個當時打不出來的字：
+<blockquote>裏　踪　煊　効　綉　却　烟　牀<br>酶　徧　烱　恒　銹　鈎　堃　嫺<br>罇　枱　菓　双　着　敍　韮　妬<br><small>《中國海字集》代序第 1 頁</small></blockquote>
+另一方面，Big5 裡卻有「嘂尐榃藟寣厒」這類幾乎沒人用的字。收字的標準也前後不一：有「癡」也有「痴」，有「煙」卻沒有「烟」；有「髣」卻沒有「髴」，「髣髴」只打得出一半。<br>
+上面這 24 個字，在補完計畫裡都能使用。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>為什麼不換一套字碼？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>Big5 既然有這麼多問題，為什麼還要替它補字？中國海字集的書裡這樣回答：
+<blockquote>ＢＩＧ－５碼固然缺點太多，屢受批評。但是，很奇怪，它並未滅亡，反而仍然通行無阻，甚至讓欲取而代之者自己碰了壁。我們該不該讓它繼續存活得更好，或加速其覆亡？這是另外一個問題。要不要幫助使用者，才是身為發展者首要考慮的。<p>
+使用者不想換碼，再好的碼端上桌，也是無動於衷；再費盡口舌批評ＢＩＧ－５碼的缺陷，也是徒費工夫。我們在發展字集的同時，也被其許多先天限制給卡死了。但是，它既然是個很糟糕的碼，我們更沒有理由讓使用者在尚未順利換碼之前，天天忍受一個左支右絀的東西。<p>
+沒錯，中國海字集是「不識相」地，讓ＢＩＧ－５碼再度苟延殘喘了。但是，也給了字碼的發展者一句警語：您的字碼字集，替使用者著想了嗎？<br><small>《中國海字集》第 3 頁</small></blockquote>
+補完計畫沿著這條路更進一步，提供雙向對應的字碼表，讓舊的訊息在未來能無縫轉換到 Unicode。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>中國海字集怎麼選字？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>異體字不是全收，書裡說明了取捨（第 55 ~ 72 頁）：
+<ul>
+<li><b>收：</b>很通行，一般人分不出哪個才是正體的字，例如「鷄雞」「猪豬」「够夠」。</li>
+<li><b>收：</b>人名、店名不能互換的字，例如「堃坤」「碁棋」「綉繡」。</li>
+<li><b>收：</b>兩岸選的正體剛好相反，或香港常用的字，例如「却卻」「脗吻」。</li>
+<li><b>不收：</b>很少人認得、筆畫又多，也沒有人拿來當名字的字，例如「靁」（雷）、「鬀」（剃）。</li>
+<li><b>不重複收：</b>簡體字與日本漢字另有專區，專區或 Big5 已經有的字就不再造。</li>
+</ul>
+符號則儘量補齊。倚天的圈圈數字只到 ⑩，中國海一路做到 100：
+<blockquote>符號①②③只能到⑩，那麼第十一點怎麼辦？沒關係，中國海字集替您造到圈圈一百<br><small>《中國海字集》代序第 7 頁</small></blockquote><p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>補完計畫怎麼取捨？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>Big5 的造字區共有 6217 個碼，中國海用了 5747 個，只剩 470 個。扣掉留給使用者造字的 36 個，空位只有 434 個。日文、簡體與香港漢字還缺 1616 個，光靠空位放不下，所以要決定留下什麼、換掉什麼：
+<ul>
+<li><b>漢字儘量保留</b>，位置不動，舊文章才讀得出來。3606 個漢字裡，3459 個沒有變。</li>
+<li><b>符號看 Unicode 有沒有收。</b>有對應的儘量留下，沒有的就讓出位置。2141 個符號裡，1408 個換成了別的字，其中約九成是漢字。</li>
+</ul>
+會這樣選，是因為補完計畫只修改對照，不提供字型。Unicode 沒有的符號，留著碼也顯示不出來、傳不出去；缺一個漢字，則可能連人名都寫不出來。當年的判斷標準寫在 2.50 版的說明檔：
+<blockquote>舊中國海字集造字部份，原則上漢字全數保留，其它符號、數字等的字符，只要 2 Bytes Unicode 內有對應字的就會儘量留下 (Unicode v3.1)。<br><small>Unicode 補完計畫 2.50 說明檔</small></blockquote>
+換出位置之後，2.50 版收齊了下面這些漢字，全部雙向對應：
+<ul>
+<li><b>日文：</b>JIS 第一、第二水準漢字，共 6355 字。</li>
+<li><b>簡體：</b>GB2312 漢字，共 6763 字。</li>
+<li><b>香港：</b>HKSCS 裡位在 U+4E00 ~ U+9FA5 的漢字。不包含範圍外的字：擴充 A 區只收了一部分，U+FFFF 以上的字放不進字碼表。</li>
+</ul><p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>哪些符號讓出了位置？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><table class=code>
+<tr><th>Big5</th><th>中國海原本的符號</th><th>換掉的碼數</th></tr>
+<tr><td nowrap>9755 ~ 97C6</td><td>白圈數字 21 ~ 100</td><td>80</td></tr>
+<tr><td nowrap>9840、984B ~ 98FA</td><td>黑圈數字 0、11 ~ 100，黑圈英文字母</td><td>143</td></tr>
+<tr><td nowrap>9940、9955 ~ 99E0</td><td>括號數字 0、21 ~ 100，括號大寫英文字母</td><td>107</td></tr>
+<tr><td nowrap>9140 ~ 91C6</td><td>併成一個字的數字 00 ~ 100</td><td>101</td></tr>
+<tr><td nowrap>9A40、9A55 ~ 9BC6</td><td>直印用題號 0、21 ~ 200，題號英文字母，直排標點</td><td>237</td></tr>
+<tr><td nowrap>9C40、9C4B ~ 9CC6</td><td>括號國字數字零、十一 ~ 一百</td><td>91</td></tr>
+<tr><td nowrap>C879 ~ C8FE</td><td>帶頓號的國字數字</td><td>85</td></tr>
+<tr><td nowrap>9E40 ~ 9EFE</td><td>鍵盤按鍵圖形</td><td>157</td></tr>
+<tr><td nowrap>9F40 ~ 9FFE</td><td>花紋、花邊、花體英數字</td><td>144</td></tr>
+<tr><td nowrap>81D0 ~ 81FE</td><td>輕鬆輸入法的鍵盤符號</td><td>47</td></tr>
+<tr><td nowrap>964B ~ 96FB</td><td>化學、物理、電氣符號</td><td>74</td></tr>
+<tr><td nowrap>FEBB ~ FEED</td><td>分數</td><td>46</td></tr>
+<tr><td>其他</td><td>零散的箭頭、圖形、音標等</td><td>96</td></tr>
+<tr><td colspan=2><b>合計</b></td><td><b>1408</b></td></tr>
+</table>
+同一類裡，Unicode 已經有的都還在，例如 ①~⑳、⑴~⒇、⒈~⒛、㈠~㈩、Ⓐ~ⓩ。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>為什麼圈圈數字只到 ⑳？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>因為當時依據的 Unicode 3.1 只有 ①~⑳。㉑~㊿ 要到 2002 年 3 月的 Unicode 3.2 才收錄。
+<table class=code>
+<tr><th>時間</th><th>經過</th></tr>
+<tr><td nowrap>2002-03</td><td>Unicode 3.2 收錄 ㉑~㊿ 與黑圈 ⓫~⓴。</td></tr>
+<tr><td nowrap>2002-06</td><td>中國海字集與 Unicode 的對照表初稿完成，9755 ~ 97C6「白圈數字 21 ~ 100」列為沒有對應。</td></tr>
+<tr><td nowrap>2003-10</td><td>2.30 版把這一段換成漢字，9755 由 ㉑ 變成「鍄」，9772 由 ㊿ 變成「閇」。</td></tr>
+</table>
+中國海做到 100，Unicode 只收到 50，51 以上至今沒有單一的字碼。<br>
+同樣晚了一步的還有 ⓿（4.0）、直排標點 ︐︑︒（4.1）、⅐⅑⅒（5.2）、✨（6.0）。連同圈圈數字，這樣的符號共有 48 個。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>現在能不能補回去？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>補不回原位。那些碼已經放了別的字，也早就用在文章和檔名裡，改回來會讓既有的資料變成別的字。<br>
+字碼表裡還有 225 個零散的碼沒有放字，但那也是中國海其他字的位置。就算把 ㉑ 放進去，也和中國海原來的碼不同，舊文章裡的 ㉑ 還是讀不出來，只會多出一種不相容的版本。<br>
+另外，Windows 的字碼表只放得下 U+FFFF 以內的字。Unicode 後來收錄的許多漢字和符號都超出這個範圍，即使有空位也放不進去。<br>
+需要這些字的時候，請直接使用 Unicode。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>資料來源</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><ul>
+<li>高衡緒著、林昌鑫編，《中國海字集》，碁峰資訊，1992 年 8 月初版，ISBN 957-641-200-5。</li>
+<li>高衡緒著、林昌鑫編，《輕鬆輸入法》增訂五版，船塢資訊，出版年不明。</li>
+<li>《Unicode 補完計畫 2.50》說明檔，以及 2002 年 6 月的對照表初稿。</li>
+<li>碼數由<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>對照表</a>與<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table/csws'>中國海字集字碼表</a>統計。</li>
+</ul>
+<small>兩本書的著作權屬於原權利人，這裡只引用說明所需的段落。</small><br>
+字碼的排列順序請看「<a href='doc.html'>文件</a>」，發展經過請看「<a href='story.html'>物語</a>」。<p></td></tr>
+
+</table>
+</center>
+</body>
+</html>
