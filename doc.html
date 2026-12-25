@@ -27,12 +27,12 @@
 <tr><td colspan=2 bgcolor=#6496ed><big id=zh>為什麼字碼順序看起來很亂？</big></td></tr><tr><td width=20>&nbsp;</td>
 <td>補完計畫的字碼表裡，漢字、符號、拉丁字母混在一起，Unicode 順序排到一半又跳到別處。這是因為字是分批放進空位的：
 <ol>
-<li><b>底子是中國海字集。</b>這是 DOS 時代流行的造字集。為了相容，它的字都留在原來的 Big5 碼上，所以這部分照的是中國海的順序。</li>
-<li><b>填入日文與簡體漢字。</b>中國海沒收的 Shift_JIS 與 GB2312 漢字，照 Unicode 順序填進它的空位。</li>
-<li><b>填入香港字。</b>中國海有許多符號在 Unicode 找不到對應，這些位置改放 HKSCS 的漢字（U+4E00 ~ U+9FA5），同樣照 Unicode 順序。</li>
+<li><b>底子是中國海字集。</b>這是 DOS 時代流行的造字集。它有<a target=_blank href='https://web.archive.org/web/20211112181821/http://code.web.idv.hk/charset/csws1.php?i=1'>漢字</a>約 3600 個、<a target=_blank href='https://web.archive.org/web/20211112182129/http://code.web.idv.hk/charset/csws2.php?i=1'>符號</a>約 2100 個。為了相容，漢字幾乎都留在原來的 Big5 碼上，所以這部分照的是中國海的順序。</li>
+<li><b>填入日文與簡體漢字。</b>中國海沒收的 Shift_JIS 與 GB2312 漢字，照 Unicode 順序填進它沒用到的空位。空位用完後，接著使用中國海的符號位置，因為那些符號有很多在 Unicode 找不到對應。</li>
+<li><b>填入香港字。</b>HKSCS 的漢字（U+4E00 ~ U+9FA5）接著往下排，用的也是中國海的符號位置，同樣照 Unicode 順序。</li>
 <li><b>後來補的字，哪裡有空就放哪裡</b>，沒有順序。</li>
 </ol>
-第 2、3 步是在 2.30 版（2003-10-23）做的。順序其實沒有亂，只是一段空位用完就跳到下一段。當時日文與簡體漢字的主要區段依序是：
+第 2、3 步是在 2.30 版（2003-10-23）做的。順序其實沒有亂，只是一段空位用完就跳到下一段。當時日文與簡體漢字的主要區段依序是下表，前五段是空位，最後兩段是符號位置，所以 Big5 碼會從 FEFE 跳回 9140：
 <table class=code>
 <tr><th>Big5</th><th>Unicode</th></tr>
 <tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
@@ -52,19 +52,19 @@
 <td><ul>
 <li><b>FA40 ~ FA63（36 碼）</b>：保留給使用者自己造字，補完計畫不會蓋掉。</li>
 <li><b>A3E2 ~ A3FE（29 碼）</b>：Big5 原本就保留的位置，造字程式也用不到。</li>
-<li><b>另有 225 個零散的碼</b>：原本是中國海的符號，Unicode 沒有對應，也還沒改放其他字。其中 C8A5 ~ C8B0 是為了配合 Big5-2003 而空出來的。</li>
+<li><b>另有 225 個零散的碼</b>：都是中國海原本用過的位置，其中漢字 132 個、符號 93 個。字碼表只放得下 U+FFFF 以內的字，這些字大多不在範圍內，或是 Unicode 沒有對應，也還沒改放其他字。其中 C8A5 ~ C8B0 是為了配合 Big5-2003 而空出來的。</li>
 </ul>
 完整的字碼表與使用時的注意事項，請看<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>UAO 2.50 字碼對照表</a>。發展經過請看「<a href='story.html'>物語</a>」。<p></td></tr>
 
 <tr lang=en><td colspan=2 bgcolor=#6496ed><big id=en>Why does the code order look random?</big></td></tr><tr lang=en><td width=20>&nbsp;</td>
 <td>Characters were added in batches, into whatever positions were free:
 <ol>
-<li>The base is the China Sea character set (中國海字集), a popular DOS-era set of user-defined characters. Its characters keep their original Big5 codes for compatibility.</li>
-<li>Shift_JIS and GB2312 characters missing from it were put into its unused positions, in Unicode order.</li>
-<li>Many China Sea symbols had no Unicode equivalent. Their positions were reused for HKSCS characters (U+4E00 ~ U+9FA5), again in Unicode order.</li>
+<li>The base is the China Sea character set (中國海字集), a popular DOS-era set of user-defined characters. It had about 3,600 <a target=_blank href='https://web.archive.org/web/20211112181821/http://code.web.idv.hk/charset/csws1.php?i=1'>Chinese characters</a> and 2,100 <a target=_blank href='https://web.archive.org/web/20211112182129/http://code.web.idv.hk/charset/csws2.php?i=1'>symbols</a>. Nearly all of the Chinese characters keep their original Big5 codes for compatibility.</li>
+<li>Shift_JIS and GB2312 characters missing from it were put into its unused positions, in Unicode order. When those ran out, the positions of China Sea symbols were used, since many of those symbols had no Unicode equivalent.</li>
+<li>HKSCS characters (U+4E00 ~ U+9FA5) came next, also in symbol positions and in Unicode order.</li>
 <li>Later additions went wherever there was room, in no particular order.</li>
 </ol>
-Steps 2 and 3 were done in version 2.30 (2003-10-23). The order is regular, but it jumps to the next free block whenever one fills up. The main blocks for step 2 were, in order:
+Steps 2 and 3 were done in version 2.30 (2003-10-23). The order is regular, but it jumps to the next free block whenever one fills up. The main blocks for step 2 are listed below in order. The first five were unused and the last two held symbols, which is why the codes jump back from FEFE to 9140:
 <table class=code>
 <tr><th>Big5</th><th>Unicode</th></tr>
 <tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
@@ -82,12 +82,12 @@ FA40 ~ FA63 is left free for users' own characters.<p></td></tr>
 <tr lang=ja><td colspan=2 bgcolor=#6496ed><big id=ja>コードの並びが不規則に見える理由</big></td></tr><tr lang=ja><td width=20>&nbsp;</td>
 <td>文字を何回かに分けて、空いている位置に入れていったためです。
 <ol>
-<li>土台は「中国海字集」です。DOS 時代に広く使われた外字集で、互換性を保つため、その文字は元の Big5 コードのまま残しています。</li>
-<li>中国海字集にない Shift_JIS と GB2312 の漢字を、空いている位置に Unicode 順で入れました。</li>
-<li>中国海字集の記号には、対応する Unicode 文字のないものが多くありました。その位置に HKSCS の漢字（U+4E00 ~ U+9FA5）を、同じく Unicode 順で入れました。</li>
+<li>土台は「中国海字集」です。DOS 時代に広く使われた外字集で、<a target=_blank href='https://web.archive.org/web/20211112181821/http://code.web.idv.hk/charset/csws1.php?i=1'>漢字</a>が約 3600 字、<a target=_blank href='https://web.archive.org/web/20211112182129/http://code.web.idv.hk/charset/csws2.php?i=1'>記号</a>が約 2100 字あります。互換性を保つため、漢字はほぼすべて元の Big5 コードのまま残しています。</li>
+<li>中国海字集にない Shift_JIS と GB2312 の漢字を、空いている位置に Unicode 順で入れました。空きがなくなった後は、中国海字集の記号の位置を使いました。対応する Unicode 文字のない記号が多かったためです。</li>
+<li>続いて HKSCS の漢字（U+4E00 ~ U+9FA5）を、同じく記号の位置に Unicode 順で入れました。</li>
 <li>その後に追加した文字は、空いている位置に入れたので、順序はありません。</li>
 </ol>
-2 と 3 はバージョン 2.30（2003-10-23）で行いました。順序そのものは規則的ですが、空き領域を使い切るたびに次の空き領域へ移ります。2 の主な領域は、次の順です。
+2 と 3 はバージョン 2.30（2003-10-23）で行いました。順序そのものは規則的ですが、空き領域を使い切るたびに次の空き領域へ移ります。2 の主な領域は、次の順です。最初の五つは空き領域、最後の二つは記号の位置だったので、FEFE の次が 9140 に戻っています。
 <table class=code>
 <tr><th>Big5</th><th>Unicode</th></tr>
 <tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
