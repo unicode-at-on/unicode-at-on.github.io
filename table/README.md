@@ -23,11 +23,11 @@ Unicode 補完計畫（Unicode At-on，UAO）2.50 版的 Big5 與 Unicode 對照
 
 ## 為什麼字碼順序看起來很亂
 
-字是分批放進空位的：先沿用中國海字集的位置，再照 Unicode 順序填入日文與簡體漢字、香港字，最後哪裡有空就補哪裡。各區段的順序請看[文件](https://unicode-at-on.github.io/doc.html)，發展經過與當年的討論請看[物語](https://unicode-at-on.github.io/story.html)。
+字是分批放進空位的：先沿用中國海字集的位置，再照 Unicode 順序填入日文與簡體漢字、香港字，最後哪裡有空就補哪裡。各區段的順序請看[文件](https://unicode-at-on.github.io/doc.html)，發展經過與當年的討論請看[物語](https://unicode-at-on.github.io/story.html)。中國海字集原本的字碼另外整理在 [`csws`](csws/)。
 
 ## 授權
 
-對照表以 [CC0 1.0](LICENSE.txt) 釋出，可以自由使用，不需要註明出處。
+對照表以 [CC0 1.0](LICENSE.txt) 釋出，可以自由使用，不需要註明出處。`csws` 資料夾除外。
 
 本表不含任何字形或造字檔。造字區的碼位排列沿用中國海字集與櫻花輸入法等既有造字。
 
