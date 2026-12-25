@@ -24,6 +24,10 @@
 
 Big5 碼、Unicode 對應與文字描述整理自「中文編碼網頁」（code.web.idv.hk，網域已失效）的[漢字部分](https://web.archive.org/web/20211112181821/http://code.web.idv.hk/charset/csws1.php?i=1)與[符號部分](https://web.archive.org/web/20211112182129/http://code.web.idv.hk/charset/csws2.php?i=1)，UAO 的部分由 2.50 版字碼表產生。
 
-字型由中國海公司製作。據 Witch Five 說明，該公司後來已宣告放棄權利（public domain）。找到原始宣告的人，歡迎到 Issues 提供。
+字型由中國海公司製作，出自該公司發行的「中國海字集明體PD版」安裝檔 `china_sea_PD.exe`（SHA-256 `f5ff88e7c9b9f2cb1c19222b6b7ce3cbb53381f8533bc913dfe8d916187f08a1`），目前可在 [Worren 的網頁](https://worren.net/works/prg/win/vb/china_sea_input/)取得。安裝檔內的 `CSWSMIN.TTE` 與這裡的檔案完全相同（MD5 `8ac30d683e2062795b8f0d4f37e8b941`）。
+
+- 安裝畫面寫著「歡迎您使用《中國海字集明體PD版》」，同時標示「Copyright 1998 ChinaSea Computer Inc.  All Rights Reserved.」。安裝檔內的日期是 1999-06-07。
+- [輕鬆輸入法之家](https://eshensh.net/ez/csw/index.html)也稱它為「中國海字集明體PD版」，並提供新系統可用的修復版。
+- 「PD版」是中國海公司自己標示的名稱，只含明體；收費的楷體、黑體不在這裡。安裝檔沒有另附授權條文，找到相關公告的人，歡迎到 Issues 提供。
 
 本資料夾不在 CC0 授權範圍內。
