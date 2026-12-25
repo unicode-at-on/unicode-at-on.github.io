@@ -1,0 +1,109 @@
+﻿<html>
+<head>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+   <title>Unicode補完計畫 - 文件</title>
+   <style type="text/css">
+      BODY {font-size: 15px}
+      TD {font-size: 16px; line-height: 1.6; vertical-align: top }
+      BIG {font-size: 22px; font-family: 'DFKai-SB'; color: #dFfEf9 }
+      SMALL {font-size: 13px; color: #6f6f6f }
+      TABLE.code {border-collapse: collapse; margin: 8px 0 }
+      TABLE.code TD, TABLE.code TH {border: 1px solid #9ab; padding: 2px 12px; font-size: 15px; text-align: left }
+      TABLE.code TH {background: #dfe9fb }
+      OL, UL {margin-top: 6px; margin-bottom: 6px }
+      LI {margin-bottom: 6px }
+      A:link    { color: rgb(7,62,155) ; text-decoration: none ; cursor:hand }
+      A:visited { color: rgb(7,62,155) ; text-decoration: none }
+      A:active  { color: rgb(255,100,100) ; text-decoration: underline }
+      A:hover   { color: rgb(255,100,255) ; text-decoration: underline }
+   </style>
+</head>
+<body bgcolor=#FFFFFF>
+<center>
+<br>
+<table width=95% border=0 cellpadding=2 cellspacing=0>
+<tr><td colspan=2><a href='#zh'>中文</a>　<a href='#en'>English</a>　<a href='#ja'>日本語</a><p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big id=zh>為什麼字碼順序看起來很亂？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>補完計畫的字碼表裡，漢字、符號、拉丁字母混在一起，Unicode 順序排到一半又跳到別處。這是因為字是分批放進空位的：
+<ol>
+<li><b>底子是中國海字集。</b>這是 DOS 時代流行的造字集。為了相容，它的字都留在原來的 Big5 碼上，所以這部分照的是中國海的順序。</li>
+<li><b>填入日文與簡體漢字。</b>中國海沒收的 Shift_JIS 與 GB2312 漢字，照 Unicode 順序填進它的空位。</li>
+<li><b>填入香港字。</b>中國海有許多符號在 Unicode 找不到對應，這些位置改放 HKSCS 的漢字（U+4E00 ~ U+9FA5），同樣照 Unicode 順序。</li>
+<li><b>後來補的字，哪裡有空就放哪裡</b>，沒有順序。</li>
+</ol>
+第 2、3 步是在 2.30 版（2003-10-23）做的。順序其實沒有亂，只是一段空位用完就跳到下一段。當時日文與簡體漢字的主要區段依序是：
+<table class=code>
+<tr><th>Big5</th><th>Unicode</th></tr>
+<tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
+<tr><td>90BD ~ 91EE</td><td>U+6238 ~ U+69C7</td></tr>
+<tr><td>9F4E ~ A0F5</td><td>U+6B81 ~ U+71F5</td></tr>
+<tr><td>FA64 ~ FB40</td><td>U+7232 ~ U+80B7</td></tr>
+<tr><td>FDFB ~ FEFE</td><td>U+80E8 ~ U+8288</td></tr>
+<tr><td>9140 ~ 91C6</td><td>U+82C5 ~ U+933A</td></tr>
+<tr><td>9755 ~ 98A6</td><td>U+9344 ~ U+FA29</td></tr>
+</table>
+香港字接著從 98A7（U+4E04）開始，用同樣的方式往後排。區段中間夾著的其他字，是中國海原本就有的。之後的版本又調整過一些字，請以<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>對照表</a>為準。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>為什麼有些字有兩個 Big5 碼？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>中國海有時把同一個字的不同寫法分成兩個碼，Unicode 卻只算一個字。例如「浅」的日文寫法與中國寫法，在 Unicode 是同一個 U+6D45，所以 845C 和 9348 都對到它；反過來轉換時，只會轉成其中一個。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>哪些碼沒有放字？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><ul>
+<li><b>FA40 ~ FA63（36 碼）</b>：保留給使用者自己造字，補完計畫不會蓋掉。</li>
+<li><b>A3E2 ~ A3FE（29 碼）</b>：Big5 原本就保留的位置，造字程式也用不到。</li>
+<li><b>另有 225 個零散的碼</b>：原本是中國海的符號，Unicode 沒有對應，也還沒改放其他字。其中 C8A5 ~ C8B0 是為了配合 Big5-2003 而空出來的。</li>
+</ul>
+完整的字碼表與使用時的注意事項，請看<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>UAO 2.50 字碼對照表</a>。發展經過請看「<a href='story.html'>物語</a>」。<p></td></tr>
+
+<tr lang=en><td colspan=2 bgcolor=#6496ed><big id=en>Why does the code order look random?</big></td></tr><tr lang=en><td width=20>&nbsp;</td>
+<td>Characters were added in batches, into whatever positions were free:
+<ol>
+<li>The base is the China Sea character set (中國海字集), a popular DOS-era set of user-defined characters. Its characters keep their original Big5 codes for compatibility.</li>
+<li>Shift_JIS and GB2312 characters missing from it were put into its unused positions, in Unicode order.</li>
+<li>Many China Sea symbols had no Unicode equivalent. Their positions were reused for HKSCS characters (U+4E00 ~ U+9FA5), again in Unicode order.</li>
+<li>Later additions went wherever there was room, in no particular order.</li>
+</ol>
+Steps 2 and 3 were done in version 2.30 (2003-10-23). The order is regular, but it jumps to the next free block whenever one fills up. The main blocks for step 2 were, in order:
+<table class=code>
+<tr><th>Big5</th><th>Unicode</th></tr>
+<tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
+<tr><td>90BD ~ 91EE</td><td>U+6238 ~ U+69C7</td></tr>
+<tr><td>9F4E ~ A0F5</td><td>U+6B81 ~ U+71F5</td></tr>
+<tr><td>FA64 ~ FB40</td><td>U+7232 ~ U+80B7</td></tr>
+<tr><td>FDFB ~ FEFE</td><td>U+80E8 ~ U+8288</td></tr>
+<tr><td>9140 ~ 91C6</td><td>U+82C5 ~ U+933A</td></tr>
+<tr><td>9755 ~ 98A6</td><td>U+9344 ~ U+FA29</td></tr>
+</table>
+HKSCS characters follow from 98A7 (U+4E04) in the same way. Other characters found in between belong to the original China Sea set. Later versions moved some characters, so please rely on the <a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>mapping tables</a>.<p>
+China Sea sometimes gave two codes to variants that Unicode treats as one character. For example, the Japanese and Chinese forms of 浅 are both U+6D45, so 845C and 9348 map to the same character.<p>
+FA40 ~ FA63 is left free for users' own characters.<p></td></tr>
+
+<tr lang=ja><td colspan=2 bgcolor=#6496ed><big id=ja>コードの並びが不規則に見える理由</big></td></tr><tr lang=ja><td width=20>&nbsp;</td>
+<td>文字を何回かに分けて、空いている位置に入れていったためです。
+<ol>
+<li>土台は「中国海字集」です。DOS 時代に広く使われた外字集で、互換性を保つため、その文字は元の Big5 コードのまま残しています。</li>
+<li>中国海字集にない Shift_JIS と GB2312 の漢字を、空いている位置に Unicode 順で入れました。</li>
+<li>中国海字集の記号には、対応する Unicode 文字のないものが多くありました。その位置に HKSCS の漢字（U+4E00 ~ U+9FA5）を、同じく Unicode 順で入れました。</li>
+<li>その後に追加した文字は、空いている位置に入れたので、順序はありません。</li>
+</ol>
+2 と 3 はバージョン 2.30（2003-10-23）で行いました。順序そのものは規則的ですが、空き領域を使い切るたびに次の空き領域へ移ります。2 の主な領域は、次の順です。
+<table class=code>
+<tr><th>Big5</th><th>Unicode</th></tr>
+<tr><td>8140 ~ 82FE</td><td>U+4E17 ~ U+6237</td></tr>
+<tr><td>90BD ~ 91EE</td><td>U+6238 ~ U+69C7</td></tr>
+<tr><td>9F4E ~ A0F5</td><td>U+6B81 ~ U+71F5</td></tr>
+<tr><td>FA64 ~ FB40</td><td>U+7232 ~ U+80B7</td></tr>
+<tr><td>FDFB ~ FEFE</td><td>U+80E8 ~ U+8288</td></tr>
+<tr><td>9140 ~ 91C6</td><td>U+82C5 ~ U+933A</td></tr>
+<tr><td>9755 ~ 98A6</td><td>U+9344 ~ U+FA29</td></tr>
+</table>
+HKSCS の漢字は 98A7（U+4E04）から同じように続きます。途中に挟まっている別の文字は、中国海字集にもともとあったものです。その後のバージョンで移動した文字もあるため、正確な対応は<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>対応表</a>をご覧ください。<p>
+また、中国海字集では字形の違いで別々のコードになっていても、Unicode では同じ文字になるものがあります。たとえば「浅」の日本の字形と中国の字形はどちらも U+6D45 なので、845C と 9348 が同じ文字に対応します。<p>
+FA40 ~ FA63 は、利用者の外字用に空けてあります。<p>
+詳しい経緯は<a target=_blank href='https://web.archive.org/web/20150812090606/http://but.tw/2014/03/the-story-of-big5-uao-ja/'>「最初から語る Big5-UAO」</a>（but、2014、アーカイブ）をご覧ください。<p></td></tr>
+
+</table>
+</center>
+</body>
+</html>
