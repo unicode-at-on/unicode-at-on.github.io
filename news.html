@@ -1,0 +1,81 @@
+﻿<html>
+<head>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+   <title>Unicode補完計畫 - 情報</title>
+   <style type="text/css">
+      BODY {font-size: 15px}
+      TD {font-size: 16px; line-height: 1.6; vertical-align: top }
+      BIG {font-size: 22px; font-family: 'DFKai-SB'; color: #dFfEf9 }
+      SMALL {font-size: 13px; color: #6f6f6f }
+      TABLE.code {border-collapse: collapse; margin: 8px 0 }
+      TABLE.code TD, TABLE.code TH {border: 1px solid #9ab; padding: 2px 12px; font-size: 15px; text-align: left }
+      TABLE.code TH {background: #dfe9fb }
+      P {margin: 14px 0 }
+      BLOCKQUOTE {margin: 14px 0 14px 12px; padding: 2px 12px; border-left: 3px solid #9ab }
+      OL, UL {margin-top: 6px; margin-bottom: 6px }
+      LI {margin-bottom: 6px }
+      A:link    { color: rgb(7,62,155) ; text-decoration: none ; cursor:hand }
+      A:visited { color: rgb(7,62,155) ; text-decoration: none }
+      A:active  { color: rgb(255,100,100) ; text-decoration: underline }
+      A:hover   { color: rgb(255,100,255) ; text-decoration: underline }
+   </style>
+</head>
+<body bgcolor=#FFFFFF>
+<center>
+<br>
+<table width=95% border=0 cellpadding=2 cellspacing=0>
+<tr><td colspan=2 bgcolor=#6496ed><big>補完計畫和網頁標準</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>二十多年來，補完計畫被大家愛恨交加地用著。Firefox 從 2006 年的第 2 版起，也用它來讀 Big5 網頁。
+<p>
+到了 2012 年，瀏覽器業者著手制定「Encoding Standard」，要統一各家對舊式編碼的處理方式。Big5 該用哪一份字碼表，成了難題：台灣有補完計畫，香港有政府制定的 HKSCS，兩者互不相容，網頁卻都只標示「big5」。HKSCS-2004 與 UAO 2.41 互相衝突的碼，就有 4586 個。
+<p>
+台灣有人在 W3C 的中文興趣小組替補完計畫說話，但最後的標準以 HKSCS 為準，沒有收錄補完計畫。Firefox 也跟著改用標準的字碼表。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>經過</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><table class=code>
+<tr><th>時間</th><th>經過</th></tr>
+<tr><td nowrap>2006</td><td>Firefox 2 採用以 UAO 2.41 為基礎的 Big5 字碼表。</td></tr>
+<tr><td nowrap>2012-04</td><td>標準的編輯提出 big5 一律用 HKSCS 解讀的構想，台灣的參與者在 W3C 中文興趣小組表示不支持，並以 PTT 為例。</td></tr>
+<tr><td nowrap>2012-04</td><td>Opera 的工程師 Philip Jägenstedt 蒐集台灣與香港的網頁來比較，認為不需要為 UAO 修改標準。</td></tr>
+<tr><td nowrap>2013-09</td><td>Mozilla 開始討論移除 UAO，依標準把 Big5 與 HKSCS 合併成一份。</td></tr>
+<tr><td nowrap>2015-09</td><td>修改完成，從 Firefox 43 起生效。</td></tr>
+<tr><td nowrap>2015-11</td><td>Firefox 的 BBS 外掛 BBSFox 因此出現字碼錯誤，回報後 Mozilla 決定不恢復 UAO。</td></tr>
+</table><p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>為什麼沒有收錄？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>主要是因為網頁上幾乎沒有人用。Philip 當時的統計：
+<table class=code>
+<tr><th></th><th>台灣</th><th>香港</th></tr>
+<tr><td>檢查的網頁</td><td>109298</td><td>29396</td></tr>
+<tr><td>標示為 Big5</td><td>34638</td><td>4627</td></tr>
+<tr><td>用 UAO 和 HKSCS 會讀出不同的字</td><td>345</td><td>88</td></tr>
+<tr><td>　其中要用 UAO 才正確</td><td>47</td><td>3</td></tr>
+<tr><td>　其中要用 HKSCS 才正確</td><td>－</td><td>64</td></tr>
+<tr><td>　其中編碼混雜或損壞</td><td>298</td><td>21</td></tr>
+</table>
+<ul>
+<li><b>台灣的 Big5 網頁，每一千頁只有一頁多需要 UAO。</b>例如含有日文、®、♥ 的網頁。</li>
+<li><b>壞掉的網頁反而更多。</b>這些網頁用 UAO 來讀，會冒出不相干的漢字，看起來更像是正常的字。</li>
+<li><b>只有 Firefox 支援。</b>其他瀏覽器都沒有採用，網頁作者也就不能依賴它。</li>
+</ul>
+補完計畫真正的主場是 BBS，走的是 telnet，不是網頁，所以在這份統計裡看不到。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>後來呢？</big></td></tr><tr><td width=20>&nbsp;</td>
+<td>PTT 的網頁版已經改用 UTF-8，不受影響。BBS 軟體則是自己帶著 UAO 的字碼表，和瀏覽器支不支援無關，所以 UAO 到現在還在 BBS 上使用。
+<p>
+網頁不再需要補完計畫，其實是件好事：大家都改用 Unicode 了，這正是當初的目的。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>相關連結</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><ul>
+<li><a target=_blank href='https://blog.timdream.org/posts/big5-and-whatwg-encoding-standard/'>Big5 與 WHATWG Encoding Standard</a><br>timdream，2017。MozTW 參與討論的人寫的回顧。</li>
+<li><a target=_blank href='https://lists.w3.org/Archives/Public/public-html-ig-zh/2012Apr/thread.html'>W3C 中文興趣小組 2012 年 4 月的討論</a><br>包括<a target=_blank href='https://lists.w3.org/Archives/Public/public-html-ig-zh/2012Apr/0046.html'>台灣和香港網頁的統計</a>、<a target=_blank href='https://lists.w3.org/Archives/Public/public-html-ig-zh/2012Apr/0064.html'>PTT 方面的回覆</a>、<a target=_blank href='https://lists.w3.org/Archives/Public/public-html-ig-zh/2012Apr/0061.html'>對 UAO 2.50 的分析</a>。</li>
+<li><a target=_blank href='https://annevankesteren.nl/2012/04/big5'>Encodings: status update and big5</a><br>Anne van Kesteren，2012。標準的編輯說明 Big5 的難處。</li>
+<li><a target=_blank href='https://bugzilla.mozilla.org/show_bug.cgi?id=912470'>Mozilla Bug 912470</a>、<a target=_blank href='https://bugzilla.mozilla.org/show_bug.cgi?id=1222876'>Bug 1222876</a><br>Firefox 移除 UAO 的討論，以及之後不恢復的決定。</li>
+<li><a target=_blank href='https://encoding.spec.whatwg.org/#big5'>Encoding Standard</a><br>現行的標準。</li>
+</ul>
+<p>更早的發展經過請看「<a href='story.html'>物語</a>」。<p></td></tr>
+
+</table>
+</center>
+</body>
+</html>
