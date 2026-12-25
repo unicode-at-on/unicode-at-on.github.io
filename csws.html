@@ -10,7 +10,8 @@
       TABLE.code {border-collapse: collapse; margin: 8px 0 }
       TABLE.code TD, TABLE.code TH {border: 1px solid #9ab; padding: 2px 12px; font-size: 15px; text-align: left }
       TABLE.code TH {background: #dfe9fb }
-      BLOCKQUOTE {margin: 8px 0 8px 12px; padding: 2px 12px; border-left: 3px solid #9ab }
+      P {margin: 14px 0 }
+      BLOCKQUOTE {margin: 14px 0 14px 12px; padding: 2px 12px; border-left: 3px solid #9ab }
       OL, UL {margin-top: 6px; margin-bottom: 6px }
       LI {margin-bottom: 6px }
       A:link    { color: rgb(7,62,155) ; text-decoration: none ; cursor:hand }
@@ -26,9 +27,9 @@
 <tr><td colspan=2 bgcolor=#6496ed><big>Big5 為什麼要補字？</big></td></tr><tr><td width=20>&nbsp;</td>
 <td>Big5 有 13051 個漢字，用起來卻常常缺字。中國海字集與輕鬆輸入法的作者高衡緒認為，問題不在數量：
 <blockquote>這並不表示五千多或一萬三千多的數量不夠，而是字集蒐集、統計、設計不良的因素！<br><small>《輕鬆輸入法》附錄 A-4</small></blockquote>
-他在中國海字集的代序裡，列出 24 個當時打不出來的字：
+<p>他在中國海字集的代序裡，列出 24 個當時打不出來的字：
 <blockquote>裏　踪　煊　効　綉　却　烟　牀<br>酶　徧　烱　恒　銹　鈎　堃　嫺<br>罇　枱　菓　双　着　敍　韮　妬<br><small>《中國海字集》代序第 1 頁</small></blockquote>
-另一方面，Big5 裡卻有「嘂尐榃藟寣厒」這類幾乎沒人用的字。收字的標準也前後不一：有「癡」也有「痴」，有「煙」卻沒有「烟」；有「髣」卻沒有「髴」，「髣髴」只打得出一半。<br>
+<p>另一方面，Big5 裡卻有「嘂尐榃藟寣厒」這類幾乎沒人用的字。收字的標準也前後不一：有「癡」也有「痴」，有「煙」卻沒有「烟」；有「髣」卻沒有「髴」，「髣髴」只打得出一半。<p>
 上面這 24 個字，在補完計畫裡都能使用。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>為什麼不換一套字碼？</big></td></tr><tr><td width=20>&nbsp;</td>
@@ -36,7 +37,7 @@
 <blockquote>ＢＩＧ－５碼固然缺點太多，屢受批評。但是，很奇怪，它並未滅亡，反而仍然通行無阻，甚至讓欲取而代之者自己碰了壁。我們該不該讓它繼續存活得更好，或加速其覆亡？這是另外一個問題。要不要幫助使用者，才是身為發展者首要考慮的。<p>
 使用者不想換碼，再好的碼端上桌，也是無動於衷；再費盡口舌批評ＢＩＧ－５碼的缺陷，也是徒費工夫。我們在發展字集的同時，也被其許多先天限制給卡死了。但是，它既然是個很糟糕的碼，我們更沒有理由讓使用者在尚未順利換碼之前，天天忍受一個左支右絀的東西。<p>
 沒錯，中國海字集是「不識相」地，讓ＢＩＧ－５碼再度苟延殘喘了。但是，也給了字碼的發展者一句警語：您的字碼字集，替使用者著想了嗎？<br><small>《中國海字集》第 3 頁</small></blockquote>
-補完計畫沿著這條路更進一步，提供雙向對應的字碼表，讓舊的訊息在未來能無縫轉換到 Unicode。<p></td></tr>
+<p>補完計畫沿著這條路更進一步，提供雙向對應的字碼表，讓舊的訊息在未來能無縫轉換到 Unicode。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>中國海字集怎麼選字？</big></td></tr><tr><td width=20>&nbsp;</td>
 <td>異體字不是全收，書裡說明了取捨（第 55 ~ 72 頁）：
@@ -47,7 +48,7 @@
 <li><b>不收：</b>很少人認得、筆畫又多，也沒有人拿來當名字的字，例如「靁」（雷）、「鬀」（剃）。</li>
 <li><b>不重複收：</b>簡體字與日本漢字另有專區，專區或 Big5 已經有的字就不再造。</li>
 </ul>
-符號則儘量補齊。倚天的圈圈數字只到 ⑩，中國海一路做到 100：
+<p>符號則儘量補齊。倚天的圈圈數字只到 ⑩，中國海一路做到 100：
 <blockquote>符號①②③只能到⑩，那麼第十一點怎麼辦？沒關係，中國海字集替您造到圈圈一百<br><small>《中國海字集》代序第 7 頁</small></blockquote><p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>補完計畫怎麼取捨？</big></td></tr><tr><td width=20>&nbsp;</td>
@@ -56,9 +57,9 @@
 <li><b>漢字儘量保留</b>，位置不動，舊文章才讀得出來。3606 個漢字裡，3459 個沒有變。</li>
 <li><b>符號看 Unicode 有沒有收。</b>有對應的儘量留下，沒有的就讓出位置。2141 個符號裡，1408 個換成了別的字，其中約九成是漢字。</li>
 </ul>
-會這樣選，是因為補完計畫只修改對照，不提供字型。Unicode 沒有的符號，留著碼也顯示不出來、傳不出去；缺一個漢字，則可能連人名都寫不出來。當年的判斷標準寫在 2.50 版的說明檔：
+<p>會這樣選，是因為補完計畫只修改對照，不提供字型。Unicode 沒有的符號，留著碼也顯示不出來、傳不出去；缺一個漢字，則可能連人名都寫不出來。當年的判斷標準寫在 2.50 版的說明檔：
 <blockquote>舊中國海字集造字部份，原則上漢字全數保留，其它符號、數字等的字符，只要 2 Bytes Unicode 內有對應字的就會儘量留下 (Unicode v3.1)。<br><small>Unicode 補完計畫 2.50 說明檔</small></blockquote>
-換出位置之後，2.50 版收齊了下面這些漢字，全部雙向對應：
+<p>換出位置之後，2.50 版收齊了下面這些漢字，全部雙向對應：
 <ul>
 <li><b>日文：</b>JIS 第一、第二水準漢字，共 6355 字。</li>
 <li><b>簡體：</b>GB2312 漢字，共 6763 字。</li>
@@ -83,7 +84,7 @@
 <tr><td>其他</td><td>零散的箭頭、圖形、音標等</td><td>96</td></tr>
 <tr><td colspan=2><b>合計</b></td><td><b>1408</b></td></tr>
 </table>
-同一類裡，Unicode 已經有的都還在，例如 ①~⑳、⑴~⒇、⒈~⒛、㈠~㈩、Ⓐ~ⓩ。<p></td></tr>
+<p>同一類裡，Unicode 已經有的都還在，例如 ①~⑳、⑴~⒇、⒈~⒛、㈠~㈩、Ⓐ~ⓩ。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>為什麼圈圈數字只到 ⑳？</big></td></tr><tr><td width=20>&nbsp;</td>
 <td>因為當時依據的 Unicode 3.1 只有 ①~⑳。㉑~㊿ 要到 2002 年 3 月的 Unicode 3.2 才收錄。
@@ -95,14 +96,14 @@
 <tr><td nowrap>2005-10</td><td>討論 2.50 版說明檔時，ho 在信中再次指出，白圈 21~50、黑圈 0 與 11~20 都是兩邊原本就有、卻被換掉的字。</td></tr>
 <tr><td nowrap>2006-01</td><td>2.50 版推出，沒有再變動這些碼。</td></tr>
 </table>
-製作初稿時，Unicode 3.2 其實已經出了三個月。只是當年資訊流通不順，又沒有 AI 可以問，英文不好的作者一直沒發現 XD　後來是香港的 ho 在 2.50 版推出前來信提到，才知道有這回事，但碼早就用掉了。<br>
-中國海做到 100，Unicode 只收到 50，51 以上至今沒有單一的字碼。<br>
+<p>製作初稿時，Unicode 3.2 其實已經出了三個月。只是當年資訊流通不順，又沒有 AI 可以問，英文不好的作者一直沒發現 XD　後來是香港的 ho 在 2.50 版推出前來信提到，才知道有這回事，但碼早就用掉了。<p>
+中國海做到 100，Unicode 只收到 50，51 以上至今沒有單一的字碼。<p>
 同樣晚了一步的還有 ⓿（4.0）、直排標點 ︐︑︒（4.1）、⅐⅑⅒（5.2）、✨（6.0）。連同圈圈數字，這樣的符號共有 48 個。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>現在能不能補回去？</big></td></tr><tr><td width=20>&nbsp;</td>
-<td>補不回原位。那些碼已經放了別的字，也早就用在文章和檔名裡，改回來會讓既有的資料變成別的字。<br>
-字碼表裡還有 225 個零散的碼沒有放字，但那也是中國海其他字的位置。就算把 ㉑ 放進去，也和中國海原來的碼不同，舊文章裡的 ㉑ 還是讀不出來，只會多出一種不相容的版本。<br>
-另外，Windows 的字碼表只放得下 U+FFFF 以內的字。Unicode 後來收錄的許多漢字和符號都超出這個範圍，即使有空位也放不進去。<br>
+<td>補不回原位。那些碼已經放了別的字，也早就用在文章和檔名裡，改回來會讓既有的資料變成別的字。<p>
+字碼表裡還有 225 個零散的碼沒有放字，但那也是中國海其他字的位置。就算把 ㉑ 放進去，也和中國海原來的碼不同，舊文章裡的 ㉑ 還是讀不出來，只會多出一種不相容的版本。<p>
+另外，Windows 的字碼表只放得下 U+FFFF 以內的字。Unicode 後來收錄的許多漢字和符號都超出這個範圍，即使有空位也放不進去。<p>
 需要這些字的時候，請直接使用 Unicode。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>資料來源</big></td></tr><tr><td width=20>&nbsp;</td>
@@ -112,7 +113,7 @@
 <li>《Unicode 補完計畫 2.50》說明檔，以及 2002 年 6 月的對照表初稿。</li>
 <li>碼數由<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table'>對照表</a>與<a target=_blank href='https://github.com/unicode-at-on/unicode-at-on.github.io/tree/master/table/csws'>中國海字集字碼表</a>統計。</li>
 </ul>
-<small>兩本書的著作權屬於原權利人，這裡只引用說明所需的段落。</small><br>
+<p><small>兩本書的著作權屬於原權利人，這裡只引用說明所需的段落。</small><p>
 字碼的排列順序請看「<a href='doc.html'>問答</a>」，發展經過請看「<a href='story.html'>物語</a>」。<p></td></tr>
 
 </table>
