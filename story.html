@@ -46,6 +46,10 @@ Netscape 6 和 Mozilla 不用 Windows 的字碼表，改用自己的一套，所
 <p>
 第一個公開版在 2002 年 11 月推出，到 2003 年 5 月的 0.06 版，不必安裝造字檔就能看到八成以上的中國海字集。從日文或簡體網頁複製文字，貼到 BBS 或 ICQ 時也會自動轉成 Big5 加中國海字集。到了 2003 年 10 月，這個補丁併入補完計畫。
 <p>
+2002 年 12 月也編了 Linux 版的 <code>libucvtw.so</code>，放出來徵求測試。
+<p>
+2003 年 5 月的 Firebird 0.6（Firefox 的前身）把這些元件都包進主程式，不能再只換一個 dll，得整個重編。Witch Five 編出來的版本不支援 SSL，連不上 https 網站；後來由網友 Alextwl 編出支援 SSL 的版本，做成修正檔給大家用。
+<p>
 做補丁時還發現 Mozilla 把 Big5 的範圍定錯了，FD40 ~ FEFE 的字全部顯示不出來。Witch Five 用不太靈光的英文<a target=_blank href='https://bugzilla.mozilla.org/show_bug.cgi?id=181725'>回報給 Mozilla</a>，2003 年 7 月修正。官方採用 UAO 的字碼表，則是 2006 年的事了。
 <p>
 <b>不只 Mozilla</b>
