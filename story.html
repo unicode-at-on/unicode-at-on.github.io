@@ -3,6 +3,7 @@
    <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
    <title>Unicode補完計畫 - 物語</title>
    <style type="text/css">
+      P {margin: 14px 0 }
       BODY {font-size: 15px}
       TD {font-size: 16px; line-height: 1.6; vertical-align: top }
       BIG {font-size: 22px; font-family: 'DFKai-SB'; color: #dFfEf9 }
@@ -26,9 +27,10 @@
 <td><table class=code>
 <tr><td nowrap>2001-09</td><td>but 推出 1.0 版，把 Big5 的日文假名直接對到 Unicode 的假名，讓假名可以直接輸入、複製與貼上。</td></tr>
 <tr><td nowrap>2002-06</td><td>Witch Five 完成中國海字集與 Unicode 的對照表初稿。</td></tr>
+<tr><td nowrap>2002-11</td><td>Witch Five 推出給 Mozilla 用的補丁，讓瀏覽器直接看得到中國海字集。</td></tr>
 <tr><td nowrap>2003-04</td><td>中文化聯盟的 Kii Ali 與 Witch Five 以「BIG5 Extension」為名推出 2.00 版。</td></tr>
 <tr><td nowrap>2003-06</td><td>2.20b 版起，兩個計畫合併，名稱沿用「Unicode 補完計畫」。</td></tr>
-<tr><td nowrap>2003-10</td><td>2.30 版大量加入日文、簡體與香港漢字，並支援半形假名。</td></tr>
+<tr><td nowrap>2003-10</td><td>2.30 版大量加入日文、簡體與香港漢字，並支援半形假名。Mozilla 補丁也併入補完計畫。</td></tr>
 <tr><td nowrap>2004-01</td><td>2.40 版配合 Big5-2003 調整字碼。</td></tr>
 <tr><td nowrap>2005-09</td><td>2.41 版。同時與 piaip 合作，向 Mozilla 提出新的 Big5 字碼表。</td></tr>
 <tr><td nowrap>2006-01</td><td>2.50 版，最後一個版本。</td></tr>
@@ -36,6 +38,28 @@
 <tr><td nowrap>2015-09</td><td>Firefox 43 改用 WHATWG 的 Big5 字碼表，不再包含 UAO。</td></tr>
 </table>
 UAO 至今仍是 BBS 軟體常用的編碼。字碼是怎麼排出來的，請看「<a href='doc.html'>問答</a>」。<p></td></tr>
+
+<tr><td colspan=2 bgcolor=#6496ed><big>自己動手的年代</big></td></tr><tr><td width=20>&nbsp;</td>
+<td><b>自己編 Mozilla 的轉碼程式</b>
+<p>
+Netscape 6 和 Mozilla 不用 Windows 的字碼表，改用自己的一套，所以裝了造字檔或補完計畫也沒有用。當時還進不了官方版本，Witch Five 就自己改表、自己編譯，做出可以直接換上去的 <code>ucvtw.dll</code> 與 <code>uconv.dll</code>。
+<p>
+第一個公開版在 2002 年 11 月推出，到 2003 年 5 月的 0.06 版，不必安裝造字檔就能看到八成以上的中國海字集。從日文或簡體網頁複製文字，貼到 BBS 或 ICQ 時也會自動轉成 Big5 加中國海字集。到了 2003 年 10 月，這個補丁併入補完計畫。
+<p>
+做補丁時還發現 Mozilla 把 Big5 的範圍定錯了，FD40 ~ FEFE 的字全部顯示不出來。Witch Five 用不太靈光的英文<a target=_blank href='https://bugzilla.mozilla.org/show_bug.cgi?id=181725'>回報給 Mozilla</a>，2003 年 7 月修正。官方採用 UAO 的字碼表，則是 2006 年的事了。
+<p>
+<b>讓細明體自帶造字</b>
+<p>
+2003 年還試過另一條路：不改轉碼，改字型。
+<p>
+TrueType 字型裡有一張 cmap 表，記錄每個 Unicode 碼要用哪個字形。Big5 的造字在 Windows 裡會變成 Unicode 私用區的碼，原本要靠造字檔提供字形。但是「着」「恵」「実」這些字，細明體本來就有，只要在表裡多加一筆，讓造字的碼也指到同一個字形，不必重畫就能顯示。
+<p>
+用補完計畫的對照表來改，一次能多顯示 5407 個造字。做不到的有兩種情形：
+<ul>
+<li><b>細明體沒有的字：</b>例如 ①、⑴、Ⓐ，共 432 個。</li>
+<li><b>和別人交換：</b>畫面上看起來正確，存下來的仍然是造字的碼，換一台電腦就看不到了。</li>
+</ul>
+要解決交換的問題，還是得改轉碼表，也就是補完計畫的做法。<p></td></tr>
 
 <tr><td colspan=2 bgcolor=#6496ed><big>當年留下的紀錄</big></td></tr><tr><td width=20>&nbsp;</td>
 <td><ul>
