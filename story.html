@@ -48,6 +48,16 @@ Netscape 6 和 Mozilla 不用 Windows 的字碼表，改用自己的一套，所
 <p>
 做補丁時還發現 Mozilla 把 Big5 的範圍定錯了，FD40 ~ FEFE 的字全部顯示不出來。Witch Five 用不太靈光的英文<a target=_blank href='https://bugzilla.mozilla.org/show_bug.cgi?id=181725'>回報給 Mozilla</a>，2003 年 7 月修正。官方採用 UAO 的字碼表，則是 2006 年的事了。
 <p>
+<b>不只 Mozilla</b>
+<p>
+自帶字碼表的程式不只 Mozilla。遇到這種程式，就只能找出它的字碼表放在哪個檔案，弄懂格式，再把補完計畫的表填進去：
+<table class=code>
+<tr><th>程式</th><th>修改的檔案</th><th>時間</th></tr>
+<tr><td>Opera 9</td><td>chartables.bin</td><td>2008</td></tr>
+<tr><td>Safari（Windows 版）</td><td>icudt36.dll，後來是 icudt42.dll、icudt46.dll</td><td>2008 ~ 2011</td></tr>
+</table>
+當年在 MozTW 討論區的紀錄：<a target=_blank href='https://web.archive.org/web/20150316132154/http://forum.moztw.org/viewtopic.php?f=10&amp;t=12801'>Opera</a>、<a target=_blank href='https://web.archive.org/web/20150404175731/http://forum.moztw.org/viewtopic.php?f=10&amp;t=22091'>Safari</a>。
+<p>
 <b>讓細明體自帶造字</b>
 <p>
 2003 年還試過另一條路：不改轉碼，改字型。
